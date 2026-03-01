@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product - AURAVYN</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+
+<nav>...same navbar...</nav>
+
+<section style="padding:60px 8%;">
+<h2 id="product-name"></h2>
+<img src="https://via.placeholder.com/400x450">
+<p id="product-price" style="font-size:22px;margin-top:15px;"></p>
+
+<h4>Select Size:</h4>
+<button class="size-btn" onclick="selectSize('S')">S</button>
+<button class="size-btn" onclick="selectSize('M')">M</button>
+<button class="size-btn" onclick="selectSize('L')">L</button>
+
+<br><br>
+<button class="btn" onclick="addCurrentProduct()">Add to Cart</button>
+</section>
+
+<footer>© 2026 AURAVYN</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+const price = params.get("price");
+
+document.getElementById("product-name").innerText = name;
+document.getElementById("product-price").innerText = "₹"+price;
+
+function addCurrentProduct(){
+addToCart(name,parseInt(price));
+}
+</script>
+
+</body>
+</html>
